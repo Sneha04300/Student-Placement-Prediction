@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Placement Predictor</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <!-- Header -->
+    <header class="header">
+
+        <div class="brand">
+
+            <div class="logo">
+                <span>⌁</span>
+            </div>
+
+            <div>
+                <h3>Student Placement Predictor</h3>
+                <p>Machine Learning Prediction System</p>
+            </div>
+
+        </div>
+
+        <button
+            id="themeToggle"
+            class="theme-toggle"
+            aria-label="Switch theme"
+            title="Switch theme"
+        >
+            <span id="themeIcon">☾</span>
+        </button>
+
+    </header>
+
+
+    <main>
+
+        <!-- Intro -->
+        <section class="intro">
+
+            <div class="badge">
+                <span></span>
+                ML Powered
+            </div>
+
+            <h1>Predict Placement Readiness</h1>
+
+            <p>
+                Enter a student's academic, skill, and training details to estimate
+                placement probability using a machine learning model.
+            </p>
+
+        </section>
+
+
+        <!-- Prediction Form -->
+        <section class="form-card">
+
+            <div class="card-heading">
+                <h2>Student Profile</h2>
+
+                <p>
+                    Enter the details below to generate a placement prediction.
+                </p>
+            </div>
+
+
+            <form id="predictionForm">
+
+                <div class="form-grid">
+
+
+                    <!-- CGPA -->
+                    <div class="form-group">
+
+                        <label for="cgpa">CGPA</label>
+
+                        <input
+                            id="cgpa"
+                            type="number"
+                            min="0"
+                            max="10"
+                            step="0.01"
+                            placeholder="e.g. 8.25"
+                            required
+                        >
+
+                        <small>0 – 10</small>
+
+                    </div>
+
+
+                    <!-- Internships -->
+                    <div class="form-group">
+
+                        <label for="internships">Internships</label>
+
+                        <input
+                            id="internships"
+                            type="number"
+                            min="0"
+                            step="1"
+                            placeholder="e.g. 2"
+                            required
+                        >
+
+                        <small>Whole number, min 0</small>
+
+                    </div>
+
+
+                    <!-- Projects -->
+                    <div class="form-group">
+
+                        <label for="projects">Projects</label>
+
+                        <input
+                            id="projects"
+                            type="number"
+                            min="0"
+                            step="1"
+                            placeholder="e.g. 3"
+                            required
+                        >
+
+                        <small>Whole number, min 0</small>
+
+                    </div>
+
+
+                    <!-- Workshops -->
+                    <div class="form-group">
+
+                        <label for="workshops">
+                            Workshops / Certifications
+                        </label>
+
+                        <input
+                            id="workshops"
+                            type="number"
+                            min="0"
+                            step="1"
+                            placeholder="e.g. 4"
+                            required
+                        >
+
+                        <small>Whole number, min 0</small>
+
+                    </div>
+
+
+                    <!-- Aptitude -->
+                    <div class="form-group">
+
+                        <label for="aptitude">
+                            Aptitude Test Score
+                        </label>
+
+                        <input
+                            id="aptitude"
+                            type="number"
+                            min="0"
+                            max="100"
+                            step="1"
+                            placeholder="e.g. 82"
+                            required
+                        >
+
+                        <small>0 – 100</small>
+
+                    </div>
+
+
+                    <!-- Soft Skills -->
+                    <div class="form-group">
+
+                        <label for="softSkills">
+                            Soft Skills Rating
+                        </label>
+
+                        <input
+                            id="softSkills"
+                            type="number"
+                            min="0"
+                            max="5"
+                            step="0.1"
+                            placeholder="e.g. 4.2"
+                            required
+                        >
+
+                        <small>0 – 5</small>
+
+                    </div>
+
+
+                    <!-- Extracurricular -->
+                    <div class="form-group">
+
+                        <label for="extracurricular">
+                            Extracurricular Activities
+                        </label>
+
+                        <select id="extracurricular" required>
+
+                            <option value="">
+                                Select an option
+                            </option>
+
+                            <option value="1">Yes</option>
+
+                            <option value="0">No</option>
+
+                        </select>
+
+                        <small>Participation in activities</small>
+
+                    </div>
+
+
+                    <!-- Training -->
+                    <div class="form-group">
+
+                        <label for="training">
+                            Placement Training
+                        </label>
+
+                        <select id="training" required>
+
+                            <option value="">
+                                Select an option
+                            </option>
+
+                            <option value="1">Yes</option>
+
+                            <option value="0">No</option>
+
+                        </select>
+
+                        <small>Completed placement training</small>
+
+                    </div>
+
+
+                    <!-- SSC -->
+                    <div class="form-group">
+
+                        <label for="ssc">
+                            SSC Marks (%)
+                        </label>
+
+                        <input
+                            id="ssc"
+                            type="number"
+                            min="0"
+                            max="100"
+                            step="0.01"
+                            placeholder="e.g. 89.5"
+                            required
+                        >
+
+                        <small>0 – 100</small>
+
+                    </div>
+
+
+                    <!-- HSC -->
+                    <div class="form-group">
+
+                        <label for="hsc">
+                            HSC Marks (%)
+                        </label>
+
+                        <input
+                            id="hsc"
+                            type="number"
+                            min="0"
+                            max="100"
+                            step="0.01"
+                            placeholder="e.g. 84.0"
+                            required
+                        >
+
+                        <small>0 – 100</small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Error -->
+                <div id="errorMessage" class="error-message"></div>
+
+
+                <!-- Button -->
+                <div class="button-container">
+
+                    <button
+                        type="submit"
+                        id="predictButton"
+                        class="predict-button"
+                    >
+                        <span id="buttonText">
+                            Predict Placement
+                        </span>
+
+                        <span
+                            id="spinner"
+                            class="spinner hidden"
+                        ></span>
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- Result -->
+        <section id="resultCard" class="result-card hidden">
+
+            <div class="result-top">
+
+                <div>
+
+                    <p class="result-label">
+                        Prediction Result
+                    </p>
+
+                    <h2 id="predictionStatus">
+                        Placed
+                    </h2>
+
+                </div>
+
+                <div id="resultBadge" class="result-badge">
+                    Prediction
+                </div>
+
+            </div>
+
+
+            <div class="probability-section">
+
+                <div class="probability-heading">
+
+                    <span>
+                        Placement Probability
+                    </span>
+
+                    <strong id="probabilityText">
+                        0%
+                    </strong>
+
+                </div>
+
+
+                <div class="progress-track">
+
+                    <div
+                        id="probabilityBar"
+                        class="progress-bar"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <p id="resultMessage" class="result-message"></p>
+
+
+            <p class="disclaimer">
+                Predictions are generated by a machine learning model and
+                should be treated as estimates rather than guaranteed outcomes.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        Student Placement Prediction • Machine Learning Project
+    </footer>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

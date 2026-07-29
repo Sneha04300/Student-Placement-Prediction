@@ -4,6 +4,7 @@ import pandas as pd
 import joblib
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 
 
 # Create FastAPI application
@@ -11,6 +12,13 @@ app = FastAPI(
     title="Student Placement Prediction API",
     description="API for predicting student placement using Machine Learning",
     version="1.0.0"
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
